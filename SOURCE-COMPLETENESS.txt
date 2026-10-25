@@ -14,6 +14,7 @@ Validation and Windows integration limits: VALIDATION-v0.967.txt.
 
 Files (SHA256SUMS.txt covers every listed file except itself):
 .gitattributes
+.github/workflows/release-notes.yml
 .github/workflows/windows-release.yml
 .gitignore
 GITHUB-RELEASE-v0.964.md

@@ -1,0 +1,55 @@
+name: Clean release notes
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-notes.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remove-internal-validation-report:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Remove publication validation sections from existing releases
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          import urllib.request
+
+          base = 'https://api.github.com/repos/' + os.environ['GH_REPO']
+          headers = {
+              'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+              'Accept': 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+          }
+
+          def request(path, body=None):
+              payload = None if body is None else json.dumps(body).encode('utf-8')
+              req = urllib.request.Request(base + path, data=payload, headers=headers,
+                                           method='GET' if body is None else 'PATCH')
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)
+
+          pattern = re.compile(r'^## Publication validation[^\r\n]*\r?\n.*?(?=^## |\Z)', re.M | re.S)
+          page = 1
+          while True:
+              releases = request('/releases?per_page=100&page=' + str(page))
+              for release in releases:
+                  original = release.get('body') or ''
+                  cleaned = pattern.sub('', original).rstrip() + '\n'
+                  if pattern.search(original):
+                      updated = request('/releases/' + str(release['id']), {'body': cleaned})
+                      if updated.get('body') != cleaned:
+                          raise RuntimeError('Release notes verification failed: ' + release['tag_name'])
+                      print('Removed internal publication report from ' + release['tag_name'])
+              if len(releases) < 100:
+                  break
+              page += 1
