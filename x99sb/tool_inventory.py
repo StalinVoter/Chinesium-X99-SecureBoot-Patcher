@@ -10,7 +10,7 @@ import tempfile
 import time
 from typing import Callable
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 import zipfile
 
 from .constants import (
@@ -18,6 +18,7 @@ from .constants import (
     UEFIREPLACE_VERSION, UEFIREPLACE_SHA256, UEFIREPLACE_DOWNLOAD_URL,
     UEFIREPLACE_ARCHIVE_SHA256,
 )
+from .download_https import urlopen
 from .sessionlog import log
 from .tools import app_directory, sha256_file
 

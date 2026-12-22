@@ -60,6 +60,7 @@ secureboot_donors/KekVar.ffs
 secureboot_donors/PkVar.ffs
 secureboot_donors/dbVar.ffs
 tests/test_buildprogress.py
+tests/test_download_https.py
 tests/test_drag_drop.py
 tests/test_fpt.py
 tests/test_fpt_elevation.py
@@ -78,6 +79,7 @@ x99sb/cli.py
 x99sb/constants.py
 x99sb/firmware.py
 x99sb/fit.py
+x99sb/download_https.py
 x99sb/fpt.py
 x99sb/fpt_elevation.py
 x99sb/gui.py
