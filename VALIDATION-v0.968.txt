@@ -1,0 +1,3 @@
+Chinesium X99 SecureBoot Patcher v0.968 — validation scope
+
+The Windows release workflow runs source tests and checks the packaged GUI, CLI, elevated-helper exchange and live UEFIReplace download. The download test verifies the exact executable in a temporary directory without accessing BIOS hardware.

@@ -17,7 +17,7 @@ def package(root: Path = ROOT) -> Path:
         raise RuntimeError('The actual EXE and conflicting-DLL tests have not all passed.')
     for kind in ('gui', 'cli'):
         report = json.loads((root / 'build' / f'smoke-{kind}.json').read_text(encoding='utf-8'))
-        if report.get('success') is not True or report.get('version') != '0.967':
+        if report.get('success') is not True or report.get('version') != '0.968':
             raise RuntimeError(f'{kind} packaged self-test has not passed.')
         name = 'X99-Secureboot-patcher' + ('-CLI' if kind == 'cli' else '') + '.exe'
         if report.get('exe_sha256') != sha256((root / 'dist' / name).read_bytes()).hexdigest():
@@ -54,11 +54,11 @@ def package(root: Path = ROOT) -> Path:
     (stage / 'runtime-info').mkdir()
     for kind in ('gui', 'cli'):
         shutil.copy2(root / 'build' / f'verified-{kind}.json', stage / 'runtime-info' / f'{kind}.json')
-    archive = root / 'Chinesium-X99-SecureBoot-Patcher-v0.967-Windows-x64.zip'
+    archive = root / 'Chinesium-X99-SecureBoot-Patcher-v0.968-Windows-x64.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as output:
         for path in sorted(stage.rglob('*')):
             if path.is_file():
-                output.write(path, str(Path('Chinesium-X99-SecureBoot-Patcher-v0.967-Windows-x64') / path.relative_to(stage)))
+                output.write(path, str(Path('Chinesium-X99-SecureBoot-Patcher-v0.968-Windows-x64') / path.relative_to(stage)))
     archive.with_suffix('.zip.sha256').write_text(sha256(archive.read_bytes()).hexdigest() + '  ' + archive.name + '\n', encoding='utf-8')
     return archive
 

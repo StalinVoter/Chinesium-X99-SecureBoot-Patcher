@@ -23,7 +23,7 @@ def fixture_release(root: Path):
     for kind in ('gui', 'cli', 'conflicting-dlls'):
         name = 'X99-Secureboot-patcher' + ('-CLI' if kind == 'cli' else '') + '.exe'
         (dist / name).write_bytes(name.encode())
-        report = {'success': True, 'version': '0.967', 'platform': 'windows', 'drag_drop_verified': True,
+        report = {'success': True, 'version': '0.968', 'platform': 'windows', 'drag_drop_verified': True,
                   'exe_sha256': sha256((dist / name).read_bytes()).hexdigest()}
         (root / 'build' / f'smoke-{kind}.json').write_text(json.dumps(report))
         cases.append({'case': kind, 'success': True})
