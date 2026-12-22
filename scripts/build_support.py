@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MSVC = re.compile(r'^(?:msvcp140(?:_[a-z0-9_]+)?|vcruntime140(?:_[a-z0-9_]+)?|concrt140|vcamp140|vccorlib140|vcomp140)\.dll$', re.I)
 PYTHON_VERSION = (3, 13, 14)
 PINS = {
+    'truststore': '0.10.5',
     'PySide6': '6.10.3', 'PySide6_Essentials': '6.10.3',
     'PySide6_Addons': '6.10.3', 'shiboken6': '6.10.3',
     'pyinstaller': '6.22.3', 'pyinstaller-hooks-contrib': '2026.9',
@@ -136,7 +137,7 @@ def seal_collection(binaries: list, runtime_source: Path, kind: str, versions: d
                 raise RuntimeError(f'GUI native dependency was not collected: {name}')
             roots.append(by_name[name])
     manifest = {
-        'schema': 1, 'app_version': '0.967', 'kind': kind, 'versions': versions,
+        'schema': 1, 'app_version': '0.968', 'kind': kind, 'versions': versions,
         'files': {relative: {'sha256': sha256(path.read_bytes()).hexdigest()} for relative, path in sorted(files.items())},
         'preload': preload_order(files, by_name, roots),
     }

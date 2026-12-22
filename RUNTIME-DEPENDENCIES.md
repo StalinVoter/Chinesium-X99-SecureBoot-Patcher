@@ -1,4 +1,4 @@
-# Native runtime deployment in v0.967
+# Native runtime deployment in v0.968
 
 The release targets Windows 11 x64. Its Qt and Microsoft C/C++ runtime files
 are carried inside the GUI EXE. The CLI has its own smaller native manifest.
@@ -114,7 +114,7 @@ directory and excludes those four binaries automatically. Their originals
 remain untouched. Runtime DLLs remain inside the application EXEs.
 
 The generated public file is
-`Chinesium-X99-SecureBoot-Patcher-v0.967-Windows-x64.zip`, with a companion
+`Chinesium-X99-SecureBoot-Patcher-v0.968-Windows-x64.zip`, with a companion
 SHA-256 file. The ZIP includes both EXEs, root and tools READMEs, donor files,
 the authoritative fparts.txt, runtime manifests, helper-test script and
 third-party notices.
